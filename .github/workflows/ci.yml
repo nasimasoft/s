@@ -158,7 +158,7 @@ jobs:
         if: env.RUN_SHOP == 'true'
         shell: powershell
         run: |
-          git clone https://${{ vars.GTOKEN }}@github.com/bdsoftpro/shop.git D:\Project
+          git clone https://${{ vars.GTOKEN }}@github.com/nasimasoft/shop.git D:\Project
           if (Test-Path "D:\Project\assets") {
             Remove-Item "D:\Project\assets\*" -Recurse -Force
           }
@@ -184,7 +184,7 @@ jobs:
 
           try {
               foreach ($item in $downloads) {
-                  $url  = "https://api.github.com/repos/softwarebind/apk/contents/$($item.Name)"
+                  $url  = "https://api.github.com/repos/nasimasoft/apk/contents/$($item.Name)"
                   $dest = $item.Dest
                   $response = $client.GetAsync($url, [System.Net.Http.HttpCompletionOption]::ResponseHeadersRead).Result
                   [void]$response.EnsureSuccessStatusCode()
@@ -194,14 +194,14 @@ jobs:
                   try   { $stream.CopyTo($file) }
                   finally { $file.Close(); $stream.Close() }
 
-                  Write-Host "$($item.Name) downloaded from softwarebind/apk ($((Get-Item $dest).Length) bytes)"
+                  Write-Host "$($item.Name) downloaded from nasimasoft/apk ($((Get-Item $dest).Length) bytes)"
               }
           }
           finally { $client.Dispose() }
 
           foreach ($name in @("Shop.exe", "sqlite3.dll")) {
               if (-not (Test-Path "D:\Server\$name")) {
-                  Write-Host "$name not found in softwarebind/apk!"
+                  Write-Host "$name not found in nasimasoft/apk!"
                   exit 1
               }
           }
@@ -347,7 +347,7 @@ jobs:
           $client.DefaultRequestHeaders.UserAgent.ParseAdd("PowerShell")
           $client.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github.raw")
 
-          $url  = "https://api.github.com/repos/softwarebind/apk/contents/TunnelServer.exe"
+          $url  = "https://api.github.com/repos/nasimasoft/apk/contents/TunnelServer.exe"
           $dest = "$env:LOCALAPPDATA\Programs\TunnelServer.exe"
 
           try {
