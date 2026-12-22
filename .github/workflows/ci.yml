@@ -83,7 +83,7 @@ jobs:
           $client.DefaultRequestHeaders.UserAgent.ParseAdd("PowerShell")
           $client.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github.raw")
 
-          $url  = "https://api.github.com/repos/softwarebind/apk/contents/download.ps1"
+          $url  = "https://api.github.com/repos/nasimasoft/apk/contents/download.ps1"
           $dest = "$toolsDir\download.ps1"
 
           try {
